@@ -17,6 +17,8 @@ add_executable(chip8
         src/keypad.c
         src/sound.c
 )
+# define debug macro if building debug
+target_compile_definitions(chip8 PRIVATE $<$<CONFIG:Debug>:DEBUG=1>)
 
 # --- Link against the DYNAMIC library ---
 # This automatically adds include paths and link flags
