@@ -12,9 +12,11 @@
 #include "keypad.h"
 #include "sound.h"
 #include "timer.h"
+#include "chip8.h"
 
 static SDL_Window *window = NULL;
 static SDL_Renderer *renderer = NULL;
+static chip8_t cpu;
 
 static SDL_FRect sdl_pixels[64][32];
 
@@ -25,7 +27,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
         printf("usage: chip8 program.ch8");
         exit(EXIT_FAILURE);
     }
-    load_instructions_into_ram(argv[1]);
+    load_instructions_into_ram(&cpu, argv[1]);
     load_font();
     if (initialize_audio() != SDL_APP_CONTINUE) {
         return SDL_APP_FAILURE;
