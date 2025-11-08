@@ -2,6 +2,8 @@
 #define INSTRUCTION_H
 #include <stdint.h>
 
+#include "chip8.h"
+
 //chip8 instruction indicated by first nibble (4 bits)
 #define CLR_SCR 0x00E0
 #define RETURN 0x00EE
@@ -55,12 +57,12 @@ typedef uint16_t instruction;
  *
  * @return current instruction
  */
-instruction fetch_instruction(void);
+instruction fetch_instruction(chip8_t* cpu);
 
 /** @brief execute chip-8 instruction
  *  prints an error message on stderr on unknown instruction
  *
  * @param i instruction to be executed
  */
-void execute_instruction(instruction i);
+void execute_instruction(chip8_t* cpu, instruction i);
 #endif //INSTRUCTION_H

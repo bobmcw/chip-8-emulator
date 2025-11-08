@@ -8,7 +8,7 @@
 #define SCREEN_WIDTH 64
 #define SCREEN_HEIGHT 32
 #define STACK_SIZE 16
-#define NUM_REGS 0xF
+#define NUM_REGS 16
 #define KEYPAD_SIZE 16
 #define FONT_SIZE 16
 

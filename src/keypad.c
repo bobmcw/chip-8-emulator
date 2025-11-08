@@ -2,115 +2,115 @@
 
 #include <assert.h>
 
-#include "globals.h"
+#include "chip8.h"
 
 
-void handle_key_down(const SDL_Event *event) {
+void handle_key_down(chip8_t* cpu, const SDL_Event *event) {
     SDL_Scancode sc = event->key.scancode;
     switch (sc) {
         case SDL_SCANCODE_1:
-            keypad[KEY_1] = true;
+            cpu->keypad[KEY_1] = true;
             break;
         case SDL_SCANCODE_2:
-            keypad[KEY_2] = true;
+            cpu->keypad[KEY_2] = true;
             break;
         case SDL_SCANCODE_3:
-            keypad[KEY_3] = true;
+            cpu->keypad[KEY_3] = true;
             break;
         case SDL_SCANCODE_4:
-            keypad[KEY_C] = true;
+            cpu->keypad[KEY_C] = true;
             break;
         case SDL_SCANCODE_Q:
-            keypad[KEY_4] = true;
+            cpu->keypad[KEY_4] = true;
             break;
         case SDL_SCANCODE_W:
-            keypad[KEY_5] = true;
+            cpu->keypad[KEY_5] = true;
             break;
         case SDL_SCANCODE_E:
-            keypad[KEY_6] = true;
+            cpu->keypad[KEY_6] = true;
             break;
         case SDL_SCANCODE_R:
-            keypad[KEY_D] = true;
+            cpu->keypad[KEY_D] = true;
             break;
         case SDL_SCANCODE_A:
-            keypad[KEY_7] = true;
+            cpu->keypad[KEY_7] = true;
             break;
         case SDL_SCANCODE_S:
-            keypad[KEY_8] = true;
+            cpu->keypad[KEY_8] = true;
             break;
         case SDL_SCANCODE_D:
-            keypad[KEY_9] = true;
+            cpu->keypad[KEY_9] = true;
             break;
         case SDL_SCANCODE_F:
-            keypad[KEY_E] = true;
+            cpu->keypad[KEY_E] = true;
             break;
         case SDL_SCANCODE_Z:
-            keypad[KEY_A] = true;
+            cpu->keypad[KEY_A] = true;
             break;
         case SDL_SCANCODE_X:
-            keypad[KEY_0] = true;
+            cpu->keypad[KEY_0] = true;
             break;
         case SDL_SCANCODE_C:
-            keypad[KEY_B] = true;
+            cpu->keypad[KEY_B] = true;
             break;
         case SDL_SCANCODE_V:
-            keypad[KEY_F] = true;
+            cpu->keypad[KEY_F] = true;
             break;
         default:
             break;
     }
 }
 
-void handle_key_up(const SDL_Event *event) {
+void handle_key_up(chip8_t* cpu, const SDL_Event *event) {
     SDL_Scancode sc = event->key.scancode;
     switch (sc) {
         case SDL_SCANCODE_1:
-            keypad[KEY_1] = false;
+            cpu->keypad[KEY_1] = false;
             break;
         case SDL_SCANCODE_2:
-            keypad[KEY_2] = false;
+            cpu->keypad[KEY_2] = false;
             break;
         case SDL_SCANCODE_3:
-            keypad[KEY_3] = false;
+            cpu->keypad[KEY_3] = false;
             break;
         case SDL_SCANCODE_4:
-            keypad[KEY_C] = false;
+            cpu->keypad[KEY_C] = false;
             break;
         case SDL_SCANCODE_Q:
-            keypad[KEY_4] = false;
+            cpu->keypad[KEY_4] = false;
             break;
         case SDL_SCANCODE_W:
-            keypad[KEY_5] = false;
+            cpu->keypad[KEY_5] = false;
             break;
         case SDL_SCANCODE_E:
-            keypad[KEY_6] = false;
+            cpu->keypad[KEY_6] = false;
             break;
         case SDL_SCANCODE_R:
-            keypad[KEY_D] = false;
+            cpu->keypad[KEY_D] = false;
             break;
         case SDL_SCANCODE_A:
-            keypad[KEY_7] = false;
+            cpu->keypad[KEY_7] = false;
             break;
         case SDL_SCANCODE_S:
-            keypad[KEY_8] = false;
+            cpu->keypad[KEY_8] = false;
             break;
         case SDL_SCANCODE_D:
-            keypad[KEY_9] = false;
+            cpu->keypad[KEY_9] = false;
             break;
         case SDL_SCANCODE_F:
-            keypad[KEY_E] = false;
+            cpu->keypad[KEY_E] = false;
             break;
         case SDL_SCANCODE_Z:
-            keypad[KEY_A] = false;
+            cpu->keypad[KEY_A] = false;
             break;
         case SDL_SCANCODE_X:
-            keypad[KEY_0] = false;
+            cpu->keypad[KEY_0] = false;
             break;
         case SDL_SCANCODE_C:
-            keypad[KEY_B] = false;
+            cpu->keypad[KEY_B] = false;
             break;
         case SDL_SCANCODE_V:
-            keypad[KEY_F] = false;
+            cpu->keypad[KEY_F] = false;
             break;
         default:
             break;
@@ -155,11 +155,11 @@ int key_to_index(int key) {
     }
 }
 
-void handle_key_event(const SDL_Event *event) {
+void handle_key_event(chip8_t* cpu, const SDL_Event *event) {
     assert(event->type == SDL_EVENT_KEY_UP || event->type == SDL_EVENT_KEY_DOWN);
     if (event->type == SDL_EVENT_KEY_UP) {
-        handle_key_up(event);
+        handle_key_up(cpu, event);
     } else if (event->type == SDL_EVENT_KEY_DOWN) {
-        handle_key_down(event);
+        handle_key_down(cpu, event);
     }
 }

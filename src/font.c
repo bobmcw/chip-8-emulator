@@ -1,6 +1,6 @@
 #include "font.h"
 
-#include "globals.h"
+#include "chip8.h"
 
 const unsigned char bytes[] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
@@ -21,14 +21,14 @@ const unsigned char bytes[] = {
     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 };
 
-void load_font(void) {
+void load_font(chip8_t* cpu) {
     int counter = 0;
     int font_counter = 0;
     int addr = 0x50;
     for (int i = 0; i < sizeof(bytes) / sizeof(bytes[0]); i++) {
-        ram[addr] = bytes[i];
+        cpu->ram[addr] = bytes[i];
         if (counter % 5 == 0) {
-            font[font_counter++] = addr;
+            cpu->font[font_counter++] = addr;
             font_counter++;
         }
         addr++;

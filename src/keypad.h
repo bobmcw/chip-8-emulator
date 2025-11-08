@@ -2,7 +2,7 @@
 #define KEYPAD_H
 
 #include <SDL3/SDL_events.h>
-
+#include "chip8.h"
 /* keypad
  * 1 2 3 C
  * 4 5 6 D
@@ -27,7 +27,7 @@
 #define KEY_F 0xF
 
 
-void handle_key_event(const SDL_Event *event);
+void handle_key_event(chip8_t* cpu, const SDL_Event *event);
 
 int key_to_index(int key);
 
