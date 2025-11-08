@@ -4,7 +4,9 @@
 
 #include "file_loader.h"
 #include "font.h"
+#include "instruction.h"
 #include "sound.h"
+#include "timer.h"
 
 void chip8_init(chip8_t* cpu, char* instructions_file) {
     srand(time(NULL));
@@ -16,4 +18,9 @@ void chip8_init(chip8_t* cpu, char* instructions_file) {
         perror("failed to initialize audio");
         exit(1);
     }
+}
+void chip8_tick(chip8_t* cpu) {
+    update_timers(cpu);
+    if (sound_timer_get(cpu) > 0) play_sound();
+    execute_instruction(cpu, fetch_instruction(cpu));
 }

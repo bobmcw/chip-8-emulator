@@ -29,4 +29,5 @@ typedef struct {
 
 void chip8_init(chip8_t* cpu, char* instructions_file);
 
+void chip8_tick(chip8_t* cpu);
 #endif //CHIP8_H

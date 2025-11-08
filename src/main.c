@@ -3,14 +3,10 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_render.h>
-#include "file_loader.h"
-#include "instruction.h"
 #include <stdlib.h>
 
-#include "font.h"
+#include "instruction.h"
 #include "keypad.h"
-#include "sound.h"
-#include "timer.h"
 #include "chip8.h"
 
 static SDL_Window *window = NULL;
@@ -65,13 +61,13 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
 /* This function runs once per frame, and is the heart of the program. */
 SDL_AppResult SDL_AppIterate(void *appstate) {
+
+    chip8_tick(&cpu);
+
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
 
-    update_timers(&cpu);
-    if (sound_timer_get(&cpu) > 0) play_sound();
-    execute_instruction(&cpu, fetch_instruction(&cpu));
 
     // draw pixels
     for (int i = 0; i < sizeof(cpu.screen) / sizeof(cpu.screen[0]); i++) {
