@@ -21,17 +21,13 @@ static SDL_FRect sdl_pixels[64][32];
 
 /* This function runs once at startup. */
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
-    srand(time(NULL));
-    chip8_init(&cpu);
     if (argc != 2) {
         printf("usage: chip8 program.ch8");
         exit(EXIT_FAILURE);
     }
-    load_instructions_into_ram(&cpu, argv[1]);
-    load_font(&cpu);
-    if (initialize_audio() != SDL_APP_CONTINUE) {
-        return SDL_APP_FAILURE;
-    }
+
+    chip8_init(&cpu, argv[1]);
+
     /* Create the window */
     if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, SDL_WINDOW_FULLSCREEN, &window, &renderer)) {
         SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());

@@ -27,6 +27,6 @@ typedef struct {
     unsigned char font[FONT_SIZE];
 } chip8_t;
 
-void chip8_init(chip8_t* cpu);
+void chip8_init(chip8_t* cpu, char* instructions_file);
 
 #endif //CHIP8_H
