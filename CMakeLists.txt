@@ -16,6 +16,7 @@ add_executable(chip8
         src/keypad.c
         src/sound.c
         src/chip8.c
+        src/display.c
 )
 # define debug macro if building debug
 target_compile_definitions(chip8 PRIVATE $<$<CONFIG:Debug>:DEBUG=1>)
