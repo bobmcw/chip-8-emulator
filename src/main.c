@@ -2,7 +2,6 @@
 #include <limits.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include <SDL3/SDL_render.h>
 #include <stdlib.h>
 
 #include "instruction.h"
@@ -40,7 +39,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 /* This function runs once per frame, and is the heart of the program. */
 SDL_AppResult SDL_AppIterate(void *appstate) {
     chip8_tick(&cpu);
-    draw_pixels(&cpu);
+    // draw_pixels(&cpu);
     return SDL_APP_CONTINUE;
 }
 

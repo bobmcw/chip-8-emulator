@@ -11,9 +11,6 @@ void draw_pixels(chip8_t* cpu) {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderClear(renderer);
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-
-
-    // draw pixels
     for (int i = 0; i < sizeof(cpu->screen) / sizeof(cpu->screen[0]); i++) {
         for (int j = 0; j < sizeof(cpu->screen[0]) / sizeof(cpu->screen[0][0]); j++) {
             if (cpu->screen[i][j].drawn) {
@@ -25,12 +22,10 @@ void draw_pixels(chip8_t* cpu) {
 }
 
 SDL_AppResult initialize_screen(chip8_t* cpu) {
-
     if (!SDL_CreateWindowAndRenderer("chip8", 800, 600, SDL_WINDOW_FULLSCREEN, &window, &renderer)) {
         SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
-
     int w = 0, h = 0;
     SDL_GetRenderOutputSize(renderer, &w, &h);
     int start_x = w / 2 - 64;

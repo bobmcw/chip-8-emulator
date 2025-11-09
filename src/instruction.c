@@ -7,6 +7,7 @@
 #include "keypad.h"
 #include "timer.h"
 #include "chip8.h"
+#include "display.h"
 
 instruction fetch_instruction(chip8_t* cpu) {
     instruction i = *(cpu->ram + cpu->PC);
@@ -86,6 +87,7 @@ void execute_instruction(chip8_t* cpu, instruction i) {
                 y++;
                 x = original_x;
             }
+            draw_pixels(cpu);
             break;
         }
         case SKIP_EQ:
