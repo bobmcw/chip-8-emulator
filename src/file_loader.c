@@ -3,11 +3,12 @@
 #include <stdlib.h>
 
 #include "chip8.h"
+#include "debug.h"
 
 void load_instructions_into_ram(chip8_t* cpu ,const char* fname) {
   FILE *f = fopen(fname, "rb");
   if (!f) {
-    printf("file could not be opened");
+    DEBUG_PRINTF("file could not be opened");
     exit(EXIT_FAILURE);
   }
   unsigned char byte;
@@ -20,4 +21,5 @@ void load_instructions_into_ram(chip8_t* cpu ,const char* fname) {
     printf("%x\n", byte);
     *current_addr++ = byte;
   }
+  fclose(f);
 }
