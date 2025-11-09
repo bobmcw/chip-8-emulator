@@ -232,7 +232,7 @@ void execute_instruction(chip8_t* cpu, instruction i) {
                     cpu->PC -= 2;
                     break;
                 case FONT_CHAR:
-                    cpu->IR = cpu->font[nibbles[1]];
+                    cpu->IR = cpu->font[cpu->regs[nibbles[1]]];
                     break;
                 default:
                     fprintf(stderr, "invalid operation: %04x\n", i);
