@@ -31,7 +31,7 @@ void execute_instruction(chip8_t* cpu, instruction i) {
                 DEBUG_PRINTF("clear screen\n");
                 for (int i = 0; i < sizeof(cpu->screen) / sizeof(cpu->screen[0]); i++) {
                     for (int j = 0; j < sizeof(cpu->screen[0]) / sizeof(cpu->screen[0][0]); j++) {
-                        cpu->screen[i][j] = false;
+                        cpu->screen[i][j].drawn = false;
                     }
                 }
             } else if (i == RETURN) {
@@ -71,11 +71,11 @@ void execute_instruction(chip8_t* cpu, instruction i) {
                     if (x > 63)
                         break;
                     if (byte & 1 << (CHAR_BIT - 1)) {
-                        if (cpu->screen[x][y]) {
+                        if (cpu->screen[x][y].drawn) {
                             cpu->regs[0xF] = 1;
-                            cpu->screen[x][y] = false;
+                            cpu->screen[x][y].drawn = false;
                         } else {
-                            cpu->screen[x][y] = true;
+                            cpu->screen[x][y].drawn = true;
                         }
                     }
                     byte = byte << 1;

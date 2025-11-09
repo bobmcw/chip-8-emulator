@@ -3,6 +3,7 @@
 
 #include<stdint.h>
 #include<stdbool.h>
+#include <SDL3/SDL_rect.h>
 
 #define RAM_SIZE 4096
 #define SCREEN_WIDTH 64
@@ -13,9 +14,14 @@
 #define FONT_SIZE 16
 
 typedef struct {
+    SDL_FRect rect;
+    bool drawn;
+} pixel;
+
+typedef struct {
     unsigned char ram[RAM_SIZE];
     uint16_t PC;
-    bool screen[SCREEN_WIDTH][SCREEN_HEIGHT];
+    pixel screen[SCREEN_WIDTH][SCREEN_HEIGHT];
     uint8_t regs[NUM_REGS];
     uint16_t IR;
     uint16_t stack[STACK_SIZE];
