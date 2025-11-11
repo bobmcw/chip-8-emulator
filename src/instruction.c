@@ -60,9 +60,9 @@ void execute_instruction(chip8_t* cpu, instruction i) {
             break;
         case DRW: {
             DEBUG_PRINTF("draw sprite\n");
-            unsigned char original_x = (cpu->regs[nibbles[1]] % 63);
+            unsigned char original_x = (cpu->regs[nibbles[1]] % 64);
             unsigned char x = original_x;
-            unsigned char y = (cpu->regs[nibbles[2]] % 31);
+            unsigned char y = (cpu->regs[nibbles[2]] % 32);
             unsigned char n = nibbles[3];
             cpu->regs[0xF] = 0;
             for (int j = 0; j < n; j++) {

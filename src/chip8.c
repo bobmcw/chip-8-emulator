@@ -20,7 +20,11 @@ void chip8_init(chip8_t* cpu, char* instructions_file) {
     }
 }
 void chip8_tick(chip8_t* cpu) {
-    update_timers(cpu);
+    static int num_cycles = 0;
+    if (num_cycles++ == 8) {
+        update_timers(cpu);
+        num_cycles = 0;
+    }
     if (sound_timer_get(cpu) > 0) play_sound();
     execute_instruction(cpu, fetch_instruction(cpu));
 }

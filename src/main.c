@@ -6,6 +6,7 @@
 
 #include "keypad.h"
 #include "chip8.h"
+#include "clock.h"
 #include "display.h"
 
 static chip8_t cpu;
@@ -37,7 +38,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
 /* This function runs once per frame, and is the heart of the program. */
 SDL_AppResult SDL_AppIterate(void *appstate) {
-    chip8_tick(&cpu);
+    run_at_frequency(900, chip8_tick, &cpu);
     return SDL_APP_CONTINUE;
 }
 
