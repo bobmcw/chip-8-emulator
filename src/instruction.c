@@ -87,7 +87,6 @@ void execute_instruction(chip8_t* cpu, instruction i) {
                 y++;
                 x = original_x;
             }
-            draw_pixels(cpu);
             break;
         }
         case SKIP_EQ:

@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "display.h"
 #include "file_loader.h"
 #include "font.h"
 #include "instruction.h"
@@ -23,6 +24,7 @@ void chip8_tick(chip8_t* cpu) {
     static int num_cycles = 0;
     if (num_cycles++ == 8) {
         update_timers(cpu);
+        draw_pixels(cpu);
         num_cycles = 0;
     }
     if (sound_timer_get(cpu) > 0) play_sound();
