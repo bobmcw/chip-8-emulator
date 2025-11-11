@@ -29,7 +29,6 @@ void load_font(chip8_t* cpu) {
         cpu->ram[addr] = bytes[i];
         if (counter % 5 == 0) {
             cpu->font[font_counter++] = addr;
-            // font_counter++;
         }
         addr++;
         counter++;
