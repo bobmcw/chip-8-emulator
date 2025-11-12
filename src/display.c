@@ -22,7 +22,7 @@ void draw_pixels(chip8_t* cpu) {
 }
 
 SDL_AppResult initialize_screen(chip8_t* cpu) {
-    if (!SDL_CreateWindowAndRenderer("chip8", 800, 600, SDL_WINDOW_FULLSCREEN, &window, &renderer)) {
+    if (!SDL_CreateWindowAndRenderer("chip8", 800, 600, SDL_WINDOW_RESIZABLE, &window, &renderer)) {
         SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
